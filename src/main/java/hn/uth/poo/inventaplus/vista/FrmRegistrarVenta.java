@@ -9,6 +9,7 @@ package hn.uth.poo.inventaplus.vista;
  * @author Jessica
  */
 import hn.uth.poo.inventaplus.controlador.InventaPlusController;
+import hn.uth.poo.inventaplus.excepciones.ReglaNegocioException;
 import hn.uth.poo.inventaplus.modelo.*;
 import java.awt.*;
 import java.time.format.DateTimeFormatter;
@@ -74,9 +75,11 @@ public class FrmRegistrarVenta extends JInternalFrame {
         panelTotales.add(new JLabel("TOTAL A PAGAR:")); panelTotales.add(lblTotal);
 
         JPanel panelAcciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
+        JButton btnQuitar = new JButton("Quitar Ítem");
         JButton btnCancelar = new JButton("Nueva / Limpiar Venta");
         JButton btnConfirmar = new JButton("Confirmar Venta");
         btnConfirmar.setFont(new Font("SansSerif", Font.BOLD, 13));
+        panelAcciones.add(btnQuitar);
         panelAcciones.add(btnCancelar);
         panelAcciones.add(btnConfirmar);
 
@@ -86,6 +89,8 @@ public class FrmRegistrarVenta extends JInternalFrame {
         btnRecargar.addActionListener(e -> cargarProductosDisponibles());
 
         btnAgregar.addActionListener(e -> agregarItem());
+
+        btnQuitar.addActionListener(e -> quitarItem());
 
         btnCancelar.addActionListener(e -> reiniciarVenta());
 
@@ -115,6 +120,25 @@ public class FrmRegistrarVenta extends JInternalFrame {
             JOptionPane.showMessageDialog(this, "La cantidad debe ser un número entero.", "Error", JOptionPane.WARNING_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Regla de Negocio", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+private void quitarItem() {
+        int fila = tblDetalle.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Seleccione una fila de la tabla para quitarla.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            java.util.List<DetalleVenta> restantes = new java.util.ArrayList<>(ventaActual.getDetalles());
+            restantes.remove(fila);
+            this.ventaActual = new Venta();
+            for (DetalleVenta d : restantes) {
+                this.ventaActual.agregarDetalle(d.getProducto(), d.getCantidad());
+            }
+            actualizarTablaYTotales();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
