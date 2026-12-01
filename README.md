@@ -28,4 +28,4 @@ Aplicación de escritorio desarrollada en *Java SE* bajo el paradigma de *Progra
 ## Instrucciones de Ejecución
 1. Clonar el repositorio:
    ```bash
-   git clone <https://github.com/jeca20820-gif/InventaPlus.git>
+   git clone <https://github.com/jeca20820-gif/InventaPlus>
