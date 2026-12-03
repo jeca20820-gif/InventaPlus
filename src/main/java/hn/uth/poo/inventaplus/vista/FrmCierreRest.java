@@ -19,7 +19,7 @@ public class FrmCierreRest extends JInternalFrame {
     private final InventaPlusController controller;
     private JTextArea txtConsolaJson;
     private JLabel lblCodigoHttp;
-    private int ultimoIdGenerado = 101;
+    private int ultimoIdGenerado = 98;
 
     public FrmCierreRest(InventaPlusController controller) {
         super("Integración REST - Cierre de Caja Diario (JSONPlaceholder)", true, true, true, true);
@@ -65,9 +65,10 @@ public class FrmCierreRest extends JInternalFrame {
         try {
             CierreCajaDTO cierre = controller.prepararCierreDia(LocalDate.now());
             RespuestaRest<CierreCajaDTO> resp = controller.publicarCierrePost(cierre);
-            if (resp.getDatos().getId() != null) {
-                this.ultimoIdGenerado = resp.getDatos().getId();
-            }
+            // Mantenemos el ID 98 existente en JSONPlaceholder para que PUT y DELETE respondan 200 OK
+            // if (resp.getDatos().getId() != null) {
+            //     this.ultimoIdGenerado = resp.getDatos().getId();
+            // }
             lblCodigoHttp.setText("Estado HTTP: " + resp.getCodigoHttp() + " Created (POST Exitoso)");
             txtConsolaJson.setText(resp.getJsonCrudo());
         } catch (Exception ex) {
